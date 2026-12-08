@@ -40,7 +40,10 @@ with st.form("student_form"):
         school = st.selectbox("School Type", ["Public", "Private"])
         peer = st.selectbox("Peer Influence", ["Positive", "Neutral", "Negative"])
         disability = st.selectbox("Learning Disabilities", ["Yes", "No"])
-        education = st.selectbox("Parental Education Level", ["High School", "College", "Postgraduate"])
+        education = st.selectbox(
+            "Parental Education Level",
+            ["High School", "College", "Postgraduate"]
+        )
         distance = st.selectbox("Distance from Home", ["Near", "Moderate", "Far"])
         gender = st.selectbox("Gender", ["Male", "Female"])
 
@@ -70,6 +73,47 @@ if submitted:
         "Gender": gender
     }])
 
+    # Predict exam score
     prediction = model.predict(student)[0]
 
     st.success(f"Predicted Exam Score: {prediction:.2f} / 100")
+
+    # Personalized recommendations
+    st.divider()
+    st.subheader("📌 Personalized Academic Recommendations")
+
+    recommendations = []
+
+    if attendance < 90:
+        recommendations.append(
+            "Improve attendance and aim for at least 90%."
+        )
+
+    if hours < 20:
+        recommendations.append(
+            "Gradually increase your study time and work towards 20 hours."
+        )
+
+    if tutoring < 2:
+        recommendations.append(
+            "Consider attending additional tutoring sessions when needed."
+        )
+
+    if sleep < 7:
+        recommendations.append(
+            "Try to maintain a regular sleep schedule with sufficient rest."
+        )
+
+    if recommendations:
+        for i, recommendation in enumerate(recommendations, 1):
+            st.info(f"{i}. {recommendation}")
+    else:
+        st.success(
+            "Great! You are meeting all the current recommendation targets."
+        )
+
+    st.caption(
+        "Recommendations are rule-based suggestions and are not "
+        "guarantees of improved academic performance."
+    )
+
