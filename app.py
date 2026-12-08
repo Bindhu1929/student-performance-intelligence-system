@@ -117,3 +117,49 @@ if submitted:
         "guarantees of improved academic performance."
     )
 
+    # Academic Goal Tracker
+    st.divider()
+    st.subheader("🎯 Academic Goal Tracker")
+
+    goals = pd.DataFrame({
+        "Academic Goal": [
+            "Attendance",
+            "Weekly Study Hours",
+            "Tutoring Sessions",
+            "Sleep Hours"
+        ],
+        "Current Value": [
+            attendance,
+            hours,
+            tutoring,
+            sleep
+        ],
+        "Target Value": [90, 20, 2, 8],
+        "Unit": ["%", "hours", "sessions", "hours"]
+    })
+
+    goals["Progress (%)"] = (
+        goals["Current Value"] /
+        goals["Target Value"] * 100
+    ).clip(upper=100).round(1)
+
+    goals["Status"] = goals["Progress (%)"].apply(
+        lambda x: "Completed" if x >= 100
+        else "In Progress" if x > 0
+        else "Not Started"
+    )
+
+    for _, goal in goals.iterrows():
+        st.write(f"**{goal['Academic Goal']}**")
+        st.progress(int(goal["Progress (%)"]))
+        st.write(
+            f"{goal['Current Value']} / {goal['Target Value']} "
+            f"{goal['Unit']} — {goal['Progress (%)']}% "
+            f"({goal['Status']})"
+        )
+
+    st.caption(
+        "Targets are illustrative planning goals and can be "
+        "adjusted according to individual student needs."
+    )
+
