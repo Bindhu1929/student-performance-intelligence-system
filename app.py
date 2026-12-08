@@ -173,6 +173,7 @@ if submitted:
         "influenced the predicted exam score."
     )
 
+    
     try:
         trained_model = model.named_steps["model"]
         preprocessor = model.named_steps["preprocessor"]
@@ -184,12 +185,12 @@ if submitted:
 
         feature_names = preprocessor.get_feature_names_out()
 
-clean_feature_names = []
+        clean_feature_names = []
 
-for name in feature_names:
-    name = name.replace("num__", "").replace("cat__", "")
-    name = name.replace("_", " ")
-    clean_feature_names.append(name)
+        for name in feature_names:
+            name = name.replace("num__", "").replace("cat__", "")
+            name = name.replace("_", " ")
+            clean_feature_names.append(name)
 
         explainer = shap.TreeExplainer(trained_model)
         shap_result = explainer(transformed_student)
