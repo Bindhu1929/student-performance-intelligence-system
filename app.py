@@ -192,14 +192,10 @@ if submitted:
             name = name.replace("_", " ")
             clean_feature_names.append(name)
 
-        explainer = shap.TreeExplainer(trained_model)
-        shap_result = explainer(transformed_student)
-
-        explanation = shap.Explanation(
-    values=shap_result.values[0],
-    base_values=shap_result.base_values[0],
-    feature_names=clean_feature_names
-)
+                explanation = shap.Explanation(
+            values=shap_result.values[0],
+            base_values=shap_result.base_values[0],
+            feature_names=clean_feature_names
         )
 
         shap.plots.waterfall(
@@ -207,6 +203,9 @@ if submitted:
             max_display=10,
             show=False
         )
+
+        st.pyplot(plt.gcf())
+        plt.close()
 
         st.pyplot(plt.gcf())
         plt.close()
