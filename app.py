@@ -164,3 +164,44 @@ if submitted:
         "adjusted according to individual student needs."
     )
 
+    # SHAP Explainability
+    st.divider()
+    st.subheader("🔍 Why Was This Score Predicted?")
+
+    st.write(
+        "The chart explains how different student factors "
+        "influenced the predicted exam score."
+    )
+
+    try:
+        trained_model = model.named_steps["model"]
+        preprocessor = model.named_steps["preprocessor"]
+
+        transformed_student = preprocessor.transform(student)
+
+        if issparse(transformed_student):
+            transformed_student = transformed_student.toarray()
+
+        feature_names = preprocessor.get_feature_names_out()
+
+        explainer = shap.TreeExplainer(trained_model)
+        shap_result = explainer(transformed_student)
+
+        explanation = shap.Explanation(
+            values=shap_result.values[0],
+            base_values=shap_result.base_values[0],
+            data=transformed_student[0],
+            feature_names=feature_names
+        )
+
+        shap.plots.waterfall(
+            explanation,
+            max_display=10,
+            show=False
+        )
+
+        st.pyplot(plt.gcf())
+        plt.close()
+
+    except Exception as e:
+        st.warning(f"SHAP explanation could not be generated: {e}")
