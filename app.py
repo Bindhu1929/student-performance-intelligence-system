@@ -1,8 +1,9 @@
-
 import streamlit as st
 import pandas as pd
 import joblib
-
+import shap
+import matplotlib.pyplot as plt
+from scipy.sparse import issparse
 st.set_page_config(
     page_title="Student Performance Intelligence System",
     page_icon="🎓",
