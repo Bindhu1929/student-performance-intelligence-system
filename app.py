@@ -184,6 +184,13 @@ if submitted:
 
         feature_names = preprocessor.get_feature_names_out()
 
+clean_feature_names = []
+
+for name in feature_names:
+    name = name.replace("num__", "").replace("cat__", "")
+    name = name.replace("_", " ")
+    clean_feature_names.append(name)
+
         explainer = shap.TreeExplainer(trained_model)
         shap_result = explainer(transformed_student)
 
@@ -191,7 +198,7 @@ if submitted:
             values=shap_result.values[0],
             base_values=shap_result.base_values[0],
             data=transformed_student[0],
-            feature_names=feature_names
+            feature_names=clean_feature_names
         )
 
         shap.plots.waterfall(
