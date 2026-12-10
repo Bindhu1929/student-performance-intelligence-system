@@ -493,7 +493,8 @@ if submitted:
         "Performance Prediction"
     )
 
-        plt.close()
-
-    except Exception as e:
-        st.warning(f"SHAP explanation could not be generated: {e}")
+    st.caption(
+        "Student Performance Intelligence System | "
+        "Explainable and Reliability-Aware Student "
+        "Performance Prediction"
+    )
