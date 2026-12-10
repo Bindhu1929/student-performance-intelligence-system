@@ -7,8 +7,47 @@ from scipy.sparse import issparse
 st.set_page_config(
     page_title="Student Performance Intelligence System",
     page_icon="🎓",
-    layout="wide"
+    layout="wide",
+    initial_sidebar_state="expanded"
 )
+
+st.markdown("""
+<style>
+
+.stApp {
+    background-color: #F4F7FC;
+}
+
+[data-testid="stHeader"] {
+    background-color: #F4F7FC;
+}
+
+h1, h2, h3 {
+    color: #17365D;
+}
+
+.stButton > button {
+    background-color: #17365D;
+    color: white;
+    border-radius: 8px;
+    border: none;
+    padding: 10px 22px;
+}
+
+.stButton > button:hover {
+    background-color: #245A91;
+    color: white;
+}
+
+[data-testid="stMetric"] {
+    background-color: white;
+    padding: 18px;
+    border-radius: 12px;
+    border: 1px solid #DCE5F0;
+}
+
+</style>
+""", unsafe_allow_html=True)
 
 model = joblib.load("reliability_model.pkl")
 q_90 = joblib.load("conformal_quantile.pkl")
