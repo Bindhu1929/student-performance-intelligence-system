@@ -87,7 +87,9 @@ if submitted:
 
     if attendance < 90:
         recommendations.append(
-            "Improve attendance and aim for at least 90%."
+    f"Your attendance is {attendance}%. "
+    "Your target is 90%. Try to improve gradually."
+)
         )
 
     if hours < 20:
