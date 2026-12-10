@@ -118,14 +118,13 @@ if submitted:
     "Your target is 20 hours. Gradually increase your study time."
         )
 
-        if tutoring < 2:
+            if tutoring < 2:
         recommendations.append(
             f"You currently attend {tutoring} tutoring "
             f"{'session' if tutoring == 1 else 'sessions'}. "
             "Your target is 2 sessions. "
             "Consider additional academic support if needed."
         )
-
     if sleep < 8:
         recommendations.append(
     f"You currently sleep for {sleep} hours. "
