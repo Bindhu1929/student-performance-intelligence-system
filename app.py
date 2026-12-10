@@ -74,10 +74,31 @@ if submitted:
         "Gender": gender
     }])
 
-    # Predict exam score
-    prediction = model.predict(student)[0]
+    
+# Predict exam score
+prediction = model.predict(student)[0]
 
-    st.success(f"Predicted Exam Score: {prediction:.2f} / 100")
+# Calculate 90% conformal prediction interval
+lower_bound = prediction - q_90
+upper_bound = prediction + q_90
+
+st.success(f"Predicted Exam Score: {prediction:.2f} / 100")
+
+st.subheader("📊 Prediction Reliability")
+
+col1, col2, col3 = st.columns(3)
+
+col1.metric("Predicted Score", f"{prediction:.2f}")
+col2.metric("Lower Bound", f"{lower_bound:.2f}")
+col3.metric("Upper Bound", f"{upper_bound:.2f}")
+
+st.info(
+    f"The model's 90% target prediction interval is "
+    f"{lower_bound:.2f} to {upper_bound:.2f}. "
+    f"This interval communicates prediction uncertainty; "
+    f"it is not a guarantee for an individual student."
+)
+
 
     # Personalized recommendations
     st.divider()
