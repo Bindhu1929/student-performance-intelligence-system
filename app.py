@@ -94,7 +94,9 @@ if submitted:
 
     if hours < 20:
         recommendations.append(
-            "Gradually increase your study time and work towards 20 hours."
+    f"You currently study for {hours} hours per week. "
+    "Your target is 20 hours. Gradually increase your study time."
+)
         )
 
     if tutoring < 2:
