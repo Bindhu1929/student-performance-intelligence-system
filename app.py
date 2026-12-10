@@ -210,7 +210,7 @@ if submitted:
             explanation,
             max_display=10,
             show=False
-        )yeh
+        )
 
         st.pyplot(plt.gcf())
         plt.close()
