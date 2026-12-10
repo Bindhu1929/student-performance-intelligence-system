@@ -89,19 +89,18 @@ if submitted:
         recommendations.append(
     f"Your attendance is {attendance}%. "
     "Your target is 90%. Try to improve gradually."
-)
         )
 
     if hours < 20:
         recommendations.append(
     f"You currently study for {hours} hours per week. "
     "Your target is 20 hours. Gradually increase your study time."
-)
         )
 
     if tutoring < 2:
         recommendations.append(
-            "Consider attending additional tutoring sessions when needed."
+    f"You currently attend {tutoring} tutoring sessions. "
+    "Your target is 2 sessions. Consider additional academic support if needed."
         )
 
     if sleep < 8:
