@@ -105,7 +105,8 @@ if submitted:
 
     if sleep < 8:
         recommendations.append(
-            "Try to maintain a regular sleep schedule with sufficient rest."
+    f"You currently sleep for {sleep} hours. "
+    "Your planning target is 8 hours. Try to maintain a regular sleep schedule."
         )
 
     if recommendations:
