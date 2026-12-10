@@ -123,7 +123,7 @@ if submitted:
 
     st.markdown("### 📊 Student Performance Results")
 
-result_col1, result_col2, result_col3 = st.columns(3)
+    result_col1, result_col2, result_col3 = st.columns(3)
 
 with result_col1:
     st.metric(
