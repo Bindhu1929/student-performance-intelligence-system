@@ -100,7 +100,7 @@ if submitted:
             "Consider attending additional tutoring sessions when needed."
         )
 
-    if sleep < 7:
+    if sleep < 8:
         recommendations.append(
             "Try to maintain a regular sleep schedule with sufficient rest."
         )
@@ -206,7 +206,7 @@ if submitted:
             explanation,
             max_display=10,
             show=False
-        )
+        )yeh
 
         st.pyplot(plt.gcf())
         plt.close()
