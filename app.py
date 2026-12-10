@@ -121,15 +121,27 @@ if submitted:
     lower_bound = prediction - q_90
     upper_bound = prediction + q_90
 
-    st.success(f"Predicted Exam Score: {prediction:.2f} / 100")
+    st.markdown("### 📊 Student Performance Results")
 
-    st.subheader("📊 Prediction Reliability")
+result_col1, result_col2, result_col3 = st.columns(3)
 
-    col1, col2, col3 = st.columns(3)
+with result_col1:
+    st.metric(
+        "Predicted Exam Score",
+        f"{prediction:.2f} / 100"
+    )
 
-    col1.metric("Predicted Score", f"{prediction:.2f}")
-    col2.metric("Lower Bound", f"{lower_bound:.2f}")
-    col3.metric("Upper Bound", f"{upper_bound:.2f}")
+with result_col2:
+    st.metric(
+        "Lower Prediction Bound",
+        f"{lower_bound:.2f}"
+    )
+
+with result_col3:
+    st.metric(
+        "Upper Prediction Bound",
+        f"{upper_bound:.2f}"
+    )
 
     st.info(
         f"The model's 90% target prediction interval is "
