@@ -10,8 +10,8 @@ st.set_page_config(
     layout="wide"
 )
 
-# Load trained model
-model = joblib.load("student_model.pkl")
+model = joblib.load("reliability_model.pkl")
+q_90 = joblib.load("conformal_quantile.pkl")
 
 st.title("🎓 AI-Based Student Performance Prediction")
 st.subheader("Personalized Academic Goal Achievement System")
